@@ -1,11 +1,8 @@
 # Foundation: what every Reforge program shares
 
-Question of 2026-12-21: the next programs (image viewer, video player, Task Manager, taskbar, Quick
-Settings, maybe a quicker command shell) are not decided. Is there something all of them need, that
-can be built first so the choice does not matter yet?
+Open question from 2026-12-21: the next programs (image viewer, video player, Task Manager, taskbar, Quick Settings, maybe a quicker command shell) are not decided yet. Is there something all of them need that can be built first, so the choice does not matter yet?
 
-Yes. Looking at the code, seven things repeat in every program. All seven now exist in shared
-crates, so the next program does not have to copy boilerplate from the Explorer.
+Yes. Reading through the code, seven things repeat in every program. All seven now live in shared crates, so the next program does not have to copy boilerplate out of the Explorer.
 
 | # | Shared thing | Where it lives | State |
 |---|---|---|---|
@@ -17,7 +14,7 @@ crates, so the next program does not have to copy boilerplate from the Explorer.
 | 6 | **Proof against stock**: hidden-desktop comparison with pixel counts, benchmarks, the no-sound and no-focus rules | `reforge-bench` | existed |
 | 7 | **Program skeleton**: shared window loop (`AppWindow`), single-instance handoff (`WM_COPYDATA`), locked atomic JSON settings and monitor clamping, UI Automation provider scaffolding, generic zero-allocation hover animation engine, dwell tooltips | `reforge-kit` (`app`, `single`, `settings`, `uia`, `hover`, `tooltip`) | **extracted and verified on 2026-12-21** |
 
-## What each wished program takes from it
+## What each candidate program takes from it
 
 | Program | Uses | Needs on top |
 |---|---|---|
@@ -32,9 +29,7 @@ So the common base is items 1 to 7, and all seven are now in place.
 
 ## Proof that items 2 and 7 stand on their own
 
-`apps/gallery` (`reforge-gallery`) is a window built only on `reforge-kit` (no Explorer code and
-no hand-written Win32 window loop). `reforge-gallery --selftest` passes twice on the PC and proves
-all eight pieces end to end:
+`apps/gallery` (`reforge-gallery`) is a window built only on `reforge-kit`, with no Explorer code and no hand-written Win32 window loop. `reforge-gallery --selftest` passes twice on the PC and proves all eight pieces end to end:
 
 - window loop paint (`760x480` bitmap: background, DirectWrite text, check boxes)
 - row density switch (`28 px` normal, `21 px` compact)
@@ -45,10 +40,7 @@ all eight pieces end to end:
 - real cross-process single-instance handoff (`WM_COPYDATA`, child exits 0 in ~17 to 23 ms)
 - locked atomic JSON settings persistence (`WindowRect` and state saved and reloaded)
 
-The Explorer was rewired onto `reforge-kit` for `hover`, `single`, `settings`, `uia` and `tooltip`
-with no behaviour change: its warm list pane parity against the reference screenshot stays at 1
-differing pixel (excluding the 7 known `.ps1` drift rows), all 13 Windows self-test suites pass on
-the PC, and 330 host tests pass.
+The Explorer was rewired onto `reforge-kit` for `hover`, `single`, `settings`, `uia` and `tooltip` with no behaviour change: its warm list pane parity against the reference screenshot stays at 1 differing pixel (excluding the 7 known `.ps1` drift rows), all 13 Windows self-test suites pass on the PC, and 330 host tests pass.
 
 ## "Commands are slow sometimes": what was measured (PC, 2026-12-21, Defender on)
 
@@ -79,15 +71,9 @@ Inside an open PowerShell (median, first run in brackets):
 | `Get-Content` of a 10 MB file | 689 ms (2,907) |
 | `Get-NetAdapter` | 46 ms (**2,131**) |
 
-Reforge's own process list reads all 334 processes in 1.8 ms. A small native program starts in
-25 ms. So the slow cases are the built-in tools (`tasklist`, `Get-Service`, `Get-Content` on big
-files, the first `Get-NetAdapter`) and PowerShell's own start, not the idea of a shell. Options, none
-started: fast native versions of the commands used most, a warm command host that answers without
-starting a process, or both. Which commands feel slow in practice is the missing piece.
+Reforge's own process list reads all 334 processes in 1.8 ms, and a small native program starts in 25 ms. So the slow cases are the built-in tools (`tasklist`, `Get-Service`, `Get-Content` on big files, the first `Get-NetAdapter`) and PowerShell's own start-up, not the idea of a shell. Options, none started yet: fast native versions of the commands used most, a warm command host that answers without starting a process, or both. Which commands feel slow in practice is the missing piece.
 
 ## Order if work continues
 
-1. All seven foundation items are done. Pick the first real program on top of `reforge-kit`:
-   Task Manager is the cheapest (data layer and launcher pattern exist); the image viewer second;
-   the video player and the shell surfaces last.
+1. All seven foundation items are done. Pick the first real program on top of `reforge-kit`: Task Manager is the cheapest (data layer and launcher pattern exist); the image viewer second; the video player and the shell surfaces last.
 2. Only then decide about a resident helper or fast commands, with the slow commands in hand.

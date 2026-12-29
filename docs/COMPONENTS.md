@@ -1,10 +1,8 @@
 # Components
 
-What Reforge plans to replace, in build order, and how each replacement would plug in.
+This document outlines what Reforge plans to replace, in build order, and how each replacement would plug in.
 
-**Read this first:** the "how it plugs in" column is from general knowledge of how Windows works,
-not yet tried on a real Windows 11 build here. Each mechanism needs a small proof (a spike) before
-we build on it. Spike results get written back into this file.
+**Read this first:** the "how it plugs in" column comes from general knowledge of how Windows works, not from testing on a real Windows 11 build here. Each mechanism needs a small proof (a spike) before we build on it. Spike results get written back into this file.
 
 | # | Component | Stock program | How a replacement could plug in | Difficulty | Status |
 |---|-----------|---------------|---------------------------------|------------|--------|
@@ -112,7 +110,7 @@ Progress (2026-12-21 to 2026-12-22):
 
 ### 2. File Explorer
 
-Where most of the felt slowness is, and by far the largest job. Things that make "same as Explorer"
+This is where most of the felt slowness is, and by far the largest job. Things that make "same as Explorer"
 big: This PC and Quick Access, OneDrive and other cloud folders, zip folders, phones and cameras,
 the Recycle Bin, thumbnails, preview pane, search, drag and drop, and the right-click menu that other
 installed programs add entries to.

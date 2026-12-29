@@ -67,6 +67,10 @@ reforge install explorer                                       # dry run by defa
 
 Some stock-style icon tables in `crates/reforge-kit/src/menu_icons/` ship as empty zero-pixel placeholders in this public repository, so no copyrighted Windows screenshot pixels are redistributed. Local builds can supply their own icon tables if needed.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for build commands, safety rules, and asset guidelines.
+
 ## License
 
 Copyright 2026 Fayber. Licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE) for attribution notices.

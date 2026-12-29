@@ -1,7 +1,7 @@
 # Explorer file work
 
 File operations live in `reforge-shell::ops`. They run on the window's OLE STA through
-`IFileOperation`, with the Explorer window as owner. Windows supplies progress, conflicts,
+`IFileOperation`, with the Explorer window as the owner. Windows supplies progress, conflicts,
 errors and elevation UI. A progress sink records actual destination paths and operation errors;
 cancellation is checked separately from `PerformOperations`' return value.
 

@@ -1,29 +1,26 @@
 # Measuring
 
-Reforge makes two promises: it looks the same, and it is faster. Both are checked with
-measurements. Nothing is called "1:1" or "faster" until the numbers are written down here.
+Reforge makes two promises: it looks the same, and it is faster. Both are backed by measurements. Nothing here is called "1:1" or "faster" until the numbers are written down in this file.
 
 ## Looks: pixel parity
 
-For every screen of a stock component we keep a local reference capture (gitignored under `references/`) and compare ours
-against it. "Exact" means zero differing pixels for the same data and settings, not "close".
-The first reference is the dark, German File Explorer window from local captures.
+For every screen of a stock component we keep a local reference capture (gitignored under `references/`) and compare our output against it. "Exact" means zero differing pixels for the same data and settings, not "close". The first reference is the dark, German File Explorer window from local captures.
 
 - Same machine, same Windows build, same data. Test data will live in `testdata/` (not created yet): a fixed
   folder tree, and a fixed set of processes for Task Manager where possible.
 - Same window size and position, same theme, same accent color.
 - Matrix: 100%, 125%, 150%, 200% scale, light and dark.
 - Compare with a pixel diff and report two numbers per screen: how many pixels differ, and the
-  largest local difference. The goal is zero, with every exception listed and explained
-  (for example live values like a CPU percentage, masked out).
+  largest local difference. The goal is zero, and every exception is listed and explained
+  (live values such as a CPU percentage are masked out, for example).
 - Captures are large and machine specific, so they stay out of git (`captures/`). The scripts and
   the fixtures are in git.
 
 ## Features: parity checklist
 
-Per component, a checklist built from the stock one: every tab, menu entry, shortcut, column,
-right-click entry and setting. Each item is `missing`, `partial` or `done`, and is checked by hand
-or by a test. The list lives next to the component (`apps/<name>/PARITY.md`) once work starts.
+Each component gets a checklist built from the stock one: every tab, menu entry, shortcut, column,
+right-click entry and setting. Every item is `missing`, `partial` or `done`, and is checked by hand
+or by a test. Once work starts, the list lives next to the component (`apps/<name>/PARITY.md`).
 
 ## Speed: benchmarks
 
@@ -40,7 +37,7 @@ Metrics, per component:
 
 Method:
 
-- Stock and Reforge measured on the **same machine, back to back**, many runs each.
+- Stock and Reforge are measured on the **same machine, back to back**, with many runs each.
 - Report the median and the slow end (95th percentile), never a single best run.
 - Record the Windows build, CPU, RAM, disk type and whether the run was a cold start (after a
   reboot or a cache clear) or warm.
