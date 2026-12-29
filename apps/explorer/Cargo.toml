@@ -1,0 +1,53 @@
+[package]
+name = "reforge-explorer"
+description = "Reforge replacement for Windows File Explorer."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "reforge-explorer"
+path = "src/main.rs"
+
+[dependencies]
+reforge-kit = { path = "../../crates/reforge-kit" }
+reforge-shell = { path = "../../crates/reforge-shell" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(windows)'.dependencies]
+png = "0.17"
+reforge-win = { path = "../../crates/reforge-win" }
+reforge-ui = { path = "../../crates/reforge-ui" }
+windows-core = "0.101"
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_DataExchange",
+    "Win32_System_Com",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Ole",
+    "Win32_System_Performance",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+    "Win32_UI_Accessibility",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Controls",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[features]
+# Build as a GUI program (no console window). Off by default so test output reaches the terminal.
+gui = []
+
+[dev-dependencies]
+png = "0.17"
+
+[lints]
+workspace = true

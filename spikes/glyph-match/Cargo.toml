@@ -1,0 +1,20 @@
+[package]
+name = "spike-glyph-match"
+description = "Experiment: which Segoe Fluent Icons glyphs are the icons in stock Explorer's menus?"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "glyph-match"
+path = "src/main.rs"
+
+[target.'cfg(windows)'.dependencies]
+png = "0.17"
+reforge-ui = { path = "../../crates/reforge-ui" }
+
+[lints]
+workspace = true

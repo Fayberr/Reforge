@@ -1,0 +1,28 @@
+[package]
+name = "spike-dir-enum"
+description = "Experiment: how fast can a 100,000 file folder be read and name-sorted?"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "dir-enum"
+path = "src/main.rs"
+
+[target.'cfg(windows)'.dependencies]
+rayon = "1"
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Com",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+] }
+
+[lints]
+workspace = true

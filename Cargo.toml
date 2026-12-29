@@ -1,0 +1,38 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "apps/*", "spikes/*"]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+license = "Apache-2.0"
+repository = "https://github.com/Fayberr/Reforge"
+
+[workspace.dependencies]
+reforge-core = { path = "crates/reforge-core" }
+clap = { version = "4", features = ["derive"] }
+windows = "0.101"
+
+[workspace.lints.rust]
+# Win32 code is full of unsafe. Every unsafe operation must sit in an explicit block.
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "warn"
+
+# Shipping build: small and fast. Panics abort, so a crashed component exits
+# immediately and the launcher can fall back to the stock Windows one.
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+
+# Release speed with symbols, for profilers (WPR, perf, samply).
+[profile.profiling]
+inherits = "release"
+strip = "none"
+debug = 1

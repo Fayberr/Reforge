@@ -1,0 +1,33 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Cross-build and packaging output
+/dist/
+/release/
+
+# Parity and benchmark captures are large and machine specific; fixtures live in testdata/
+/captures/
+/bench-results/
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Never commit secrets
+.env
+*.pem
+*.pfx
+
+# Local-only reference captures, internal logs, agent instructions, and parity tools
+/references/
+/docs/experiments/
+/docs/EXPERIMENTS.md
+/docs/FILEOPS-WORKER.md
+/AGENTS.md
+/CLAUDE.md
+/tools/compare/
+/crates/reforge-kit/src/menu_icons/local/

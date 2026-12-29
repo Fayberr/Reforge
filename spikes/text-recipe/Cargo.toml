@@ -1,0 +1,21 @@
+[package]
+name = "spike-text-recipe"
+description = "Measured modern Explorer text coverage and blending recipes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "text-recipe"
+path = "src/main.rs"
+
+[target.'cfg(windows)'.dependencies]
+reforge-ui = { path = "../../crates/reforge-ui" }
+png = "0.17"
+windows = { workspace = true, features = ["Win32_Graphics_DirectWrite", "Win32_Foundation", "Win32_Graphics_Gdi"] }
+
+[lints]
+workspace = true

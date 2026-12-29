@@ -1,0 +1,21 @@
+[package]
+name = "spike-inflate-bench"
+description = "Experiment: which inflate implementation decodes real screenshot PNGs fastest?"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "inflate-bench"
+path = "src/main.rs"
+
+[dependencies]
+fdeflate = "0.3"
+zune-inflate = "0.2"
+miniz_oxide = "0.9"
+
+[lints]
+workspace = true

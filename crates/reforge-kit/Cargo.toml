@@ -1,0 +1,38 @@
+[package]
+name = "reforge-kit"
+description = "Building blocks and program skeleton every Reforge app shares: dark Fluent menu, scrollbars, hover engine, tooltips, single instance, settings, UIA and window loop."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(windows)'.dependencies]
+reforge-ui = { path = "../reforge-ui" }
+reforge-win = { path = "../reforge-win" }
+windows-core = "0.101"
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Com",
+    "Win32_System_DataExchange",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Ole",
+    "Win32_System_Variant",
+    "Win32_UI_Accessibility",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Controls",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+png = "0.17"
+
+[lints]
+workspace = true

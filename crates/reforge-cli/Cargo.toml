@@ -1,0 +1,29 @@
+[package]
+name = "reforge-cli"
+description = "The `reforge` command: list, install and remove component replacements."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "reforge"
+path = "src/main.rs"
+
+[dependencies]
+reforge-core.workspace = true
+clap.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Registry",
+] }
+
+[lints]
+workspace = true

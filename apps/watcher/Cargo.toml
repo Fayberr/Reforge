@@ -1,0 +1,21 @@
+[package]
+name = "reforge-watcher"
+description = "Replaces stock File Explorer windows that appear (Win+E, taskbar button, /select) with Reforge Explorer."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "reforge-watcher"
+path = "src/main.rs"
+
+[target.'cfg(windows)'.dependencies]
+reforge-launcher = { path = "../../crates/reforge-launcher" }
+reforge-win = { path = "../../crates/reforge-win" }
+windows = { workspace = true, features = ["Win32_Foundation", "Win32_System_Threading", "Win32_Security"] }
+
+[lints]
+workspace = true
